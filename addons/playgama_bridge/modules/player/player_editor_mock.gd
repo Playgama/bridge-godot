@@ -1,4 +1,5 @@
 var is_authorization_supported setget , _is_authorization_supported_getter
+var is_edit_profile_supported setget , _is_edit_profile_supported_getter
 var is_authorized setget , _is_authorized_getter
 var is_guest setget , _is_guest_getter
 var id setget , _id_getter
@@ -10,6 +11,9 @@ var extra setget , _extra_getter
 func _is_authorization_supported_getter():
 	return false
 	
+func _is_edit_profile_supported_getter():
+	return false
+
 func _is_authorized_getter():
 	return false
 
@@ -30,5 +34,9 @@ func _extra_getter():
 
 
 func authorize(options = null, callback = null):
+	if callback != null:
+		callback.call_func(false)
+
+func edit_profile(callback = null):
 	if callback != null:
 		callback.call_func(false)
